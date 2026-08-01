@@ -1,0 +1,256 @@
+
+/*--------------------------------------------------------------------INICIO GENERAL---------------------------------------------------------------------*/
+body { 
+    font-family: Arial, sans-serif; 
+    background-color: #f4f4f9;  
+    margin: 0;
+    padding: 20px;
+   
+}
+
+h1 { 
+    color: #333; 
+}
+
+/*Corresponde al header*/
+#titulo-y-buscador {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #dadce0; /* Una línea sutil divisoria estilo Google */
+}
+#titulo-y-buscador h1{
+    margin-right: auto;
+    /*margin-top: 0;
+    margin-bottom: 0;*/
+
+}
+/*Corresponde al header*/
+#input-buscador {
+    
+    padding: 8px 15px;
+    width: 250px;
+    border: 1px solid #ccc;
+    border-radius: 20px; 
+
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+/*--------------------------------------------------------------FIN GENERAL-----------------------------------------------------------------------*/
+
+
+
+
+/*--------------------------------------------------------------INICIO CONTENEDORES---------------------------------------------------------------*/
+/*contenedor principal, el primero que se crea en el index.html*/
+#contenedor-principal {
+    margin-top: 20px;
+   /* border-radius: 12px;
+    border: 1px solid black; */   
+}
+
+/* uno por cada carpeta, va a estar dentro del contenedor principal y va a tener dentro .carpeta y .carpetas-archivos*/
+.contenedor-carpeta { 
+    background-color: #ffe082; 
+    padding: 10px; 
+    margin: 10px 0; 
+    border-radius: 5px; 
+    border-left: 5px solid #ffb300; 
+    font-weight: bold;  
+}
+
+/*La carpeta madre principal*/
+.carpeta{
+    cursor: pointer;
+    user-select: none; /* Evita el azul feo al hacer doble click */
+   /* border-radius: 12px;
+    border: 1px solid black;*/ 
+}
+.carpeta:hover {
+    background-color: var(--color-hover);
+    color: #0056b3;
+}
+
+/*Contenedor de la lista de carpetas y archivos dentro de la .carpeta.
+No esta dentro de .carpeta, esta debajo del bloque de .carpeta.*/
+.carpetas-archivos {
+    display: none;
+    margin-left: 24px;
+    padding-left: 0;
+    margin-top: 2px;
+    margin-bottom: 10px;
+    position: relative;
+
+    
+}
+.carpetas-archivos::before{
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 14px;
+    left: 0;
+    width: 2px; 
+    background-color: black;
+    z-index: 0; 
+}
+
+/*Carpeta o archivo dentro de .carpeta.
+Esta dentro del contenedor .carpetas-archivos. 
+No esta dentro del contenedor .carpeta.
+Es un contenedor de la lista de carpetas /archivos dentro de la carpeta .carpeta correspondiente*/
+.carpeta-archivo {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 6px 10px 6px 22px;
+    margin: 0;
+    font-size: 0.9em;
+    height: 28px; /*Forzamos a que todos los archivos midan exactamente 28 píxeles de alto*/
+    box-sizing: border-box;  /*Esos 28px ya incluyen los paddings, no se estira más de ahí*/
+
+    cursor: pointer;
+   
+}
+.carpeta-archivo:hover {
+    background-color: var(--color-hover);
+    color: #0056b3;
+}
+.carpeta-archivo::before {
+    content: "";
+    position: absolute;
+    top: 0; /* Centrado verticalmente */
+    left: 0; /* Pegado a la línea vertical del contenedor */
+    width: 15px; 
+    height: 100%; 
+    z-index: 1; /* Sobre la línea del contenedor */
+
+    background-image: 
+        /* Línea horizontal - */
+        linear-gradient(to right, black, black 15px, transparent 15px);
+    background-size: 15px 2px, 2px 100%; /* Tamaños de las líneas */
+    background-repeat: no-repeat;
+    background-position: left center, 0 0; /* Posiciones de las lineas*/
+}
+/*--------------------------------------------------------------FIN CONTENEDORES------------------------------------------------------------------*/
+
+
+
+/*--------------------------------------------------------------INICIO BOTONES Y SUS CONTENEDORES--------------------------------------------------*/
+#nav-botones-de-acciones {
+    display: flex;
+    gap: 10px; /* Deja una separación perfecta de 10px entre cada botón */
+    margin-bottom: 25px;
+    align-items: center;
+    width: 100%;
+}
+#nav-botones-de-acciones button { 
+    padding: 8px 15px; 
+    background-color: #007bff; 
+    color: white; 
+    border: none; /*ancho estilo color. ej: 2px solid red*/ 
+    border-radius: 5px;
+    cursor: pointer; 
+}
+#nav-botones-de-acciones button:hover {
+    background-color: #0056b3; /* Un efecto lindo cuando pasás el mouse */
+}
+
+
+.div-boton-crear {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 6px 10px 6px 22px;
+    margin: 0;
+    font-size: 0.9em;
+    height: 28px; /*Forzamos a que todos los archivos midan exactamente 28 píxeles de alto*/
+    box-sizing: border-box;  /*Esos 28px ya incluyen los paddings, no te estires más de ahí*/
+    
+}
+.div-boton-crear::before {
+    content: "";
+    position: absolute;
+    top: 0; /* Centrado verticalmente */
+    left: 0; /* Pegado a la línea vertical del contenedor */
+    width: 15px; /* Largo de la línea horizontal */
+    height: 14px; /* Ocupa todo el alto del elemento para la línea vertical */
+    z-index: 1; /* Sobre la línea del contenedor */
+
+    /* Usamos fondos degradados lineales para dibujar las líneas */
+    background-image: 
+        /* Línea horizontal - */
+        linear-gradient(to right, black, black 15px, transparent 15px);
+        /* Línea vertical para unir | */
+        /*linear-gradient(to bottom, transparent, transparent 50%, black 50%, black);*/
+    
+    background-size: 15px 2px; /* Tamaños de las líneas */
+    background-repeat: no-repeat;
+    background-position: left bottom; /* Posiciones */
+}
+
+.boton-crear {
+    position: relative;
+    display: flex;
+    align-items: center;
+    /*margin-left: 10px;*/
+    font-size: 0.9em;
+    height: 20px; 
+    box-sizing: border-box;  
+    cursor: pointer;
+}
+/*--------------------------------------------------------------FIN BOTONES Y SUS CONTENEDORES----------------------------------------------------*/
+
+
+
+/*---------------------------------------------------------------INICIO BARRA INFORMATIVA SELECCIONADORA------------------------------------------*/
+.div-barra-info {
+    flex-grow: 1; /*  Hace que la barra use el 100% del espacio libre a la derecha */
+    display: flex;
+    align-items: center;
+    min-width: 150px;
+}
+
+#barra-info {
+    width: 100%;
+    padding: 8px 15px;
+    font-size: 0.90em;
+    font-family: monospace; /* Tipografía estilo consola/sistema, ideal para rutas */
+    color: #5f6368;
+    background-color: #e8eaed; /* Gris claro de fondo */
+    border: 1px solid #dadce0;
+    border-radius: 6px;
+    box-sizing: border-box;
+    white-space: nowrap;    /* Evita que el texto se vaya para abajo si la ruta es larga */
+    overflow: hidden;       /* Si la ruta es larguísima, la recorta elegantemente */
+    text-overflow: ellipsis; /* Le agrega "..." al final si el texto no entra */
+}
+/*---------------------------------------------------------------------FIN BARRA INFORMATIVA SELECCIONADORA---------------------------------------*/
+
+
+
+/*------------------------------------------------------------INICIO RESPONSIVE -------------------------------------------------------------------------*/
+/* Cuando la pantalla sea chica (celulares) */
+@media (max-width: 830px) {
+    #titulo-y-buscador {
+        flex-direction: column; /* Pone el título arriba y el buscador abajo */
+        gap: 15px;
+        justify-content: center;
+    }
+
+    #titulo-y-buscador h1 {
+        margin-right: 0; /* Quita el empuje a la izquierda */
+        text-align: center;
+    }
+
+    #input-buscador {
+        position: static;   /*  Desactiva el absolute: el buscador vuelve al flujo normal */
+        transform: none;    /* Quita el desplazamiento */
+        width: 100%;        /* Hace que el buscador ocupe todo el ancho del celular */
+        box-sizing: border-box;
+    }
+}
+/*-------------------------------------------------------------FIN RESPONSIVE----------------------------------------------------------------------------*/

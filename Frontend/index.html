@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Drive Local</title>
+    <link rel="stylesheet" href="styles.css"> 
+</head>
+<body>
+
+    <header id="titulo-y-buscador">
+        <h1>📁 Mis Carpetas</h1>
+        <div>
+            <input type="text" id="input-buscador" placeholder="Buscar archivo o carpeta">
+        </div>
+    </header>
+    
+    <nav id="nav-botones-de-acciones">
+        <button type="button" onclick="actualizar()">Actualizar</button>
+        <button type="button" onclick="nuevaCarpeta()">Nueva Carpeta</button>
+        <button type="button" onclick="">Nuevo Archivo</button>
+
+        <div class="div-barra-info">
+            <span id="barra-info">Ningun elemento seleccionado</span>
+        </div>
+
+        <button onclick="">Abrir</button>
+        <button onclick="">Eliminar</button>
+    </nav>
+
+    <main>
+        <div id="contenedor-principal"></div>
+    </main>
+
+    <template id="plantilla-carpeta">
+        <div class="contenedor-carpeta">
+            <div class="carpeta"></div>
+            <div class="carpetas-archivos"></div>
+        </div>
+    </template>
+
+    <template id="plantilla-archivo">
+        <div class="carpeta-archivo"></div>
+    </template>
+
+    <template id="plantilla-boton-crear">
+        <div class="div-boton-crear">
+            <button class="boton-crear">+</button>
+        </div>
+    </template>
+
+    <script src="scripts.js"></script>
+  
+    
+</body>
+</html>
