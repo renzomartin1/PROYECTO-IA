@@ -74,18 +74,24 @@ h1 {
     background-color: var(--color-hover);
     color: #0056b3;
 }
+/* Aseguramos que se pinte el contenedor donde hiciste clic */
+.carpeta.seleccionado {
+    background-color: #007bff !important; /* Azul fuerte para probar */
+    color: white !important;               /* Texto blanco */
+    border-radius: 4px;
+    padding: 4px 8px;
+    display: block;                        /* Forzamos al navegador a repintar */
+}
 
 /*Contenedor de la lista de carpetas y archivos dentro de la .carpeta.
 No esta dentro de .carpeta, esta debajo del bloque de .carpeta.*/
 .carpetas-archivos {
-    display: none;
+    display: block;
     margin-left: 24px;
     padding-left: 0;
     margin-top: 2px;
     margin-bottom: 10px;
     position: relative;
-
-    
 }
 .carpetas-archivos::before{
     content: "";
@@ -96,6 +102,9 @@ No esta dentro de .carpeta, esta debajo del bloque de .carpeta.*/
     width: 2px; 
     background-color: black;
     z-index: 0; 
+}
+.carpetas-archivos.oculto {
+    display: none !important;
 }
 
 /*Carpeta o archivo dentro de .carpeta.
@@ -134,6 +143,18 @@ Es un contenedor de la lista de carpetas /archivos dentro de la carpeta .carpeta
     background-size: 15px 2px, 2px 100%; /* Tamaños de las líneas */
     background-repeat: no-repeat;
     background-position: left center, 0 0; /* Posiciones de las lineas*/
+}
+.carpeta-archivo.seleccionado {
+    background-color: #007bff !important; /* Azul fuerte para probar */
+    color: white !important; 
+    margin-left: 5px;              
+    border-radius: 4px;
+    padding: 4px 8px;
+    display: block;             
+}
+/* Quita la línea completamente al seleccionar */
+.carpeta-archivo.seleccionado::before {
+    display: none;
 }
 /*--------------------------------------------------------------FIN CONTENEDORES------------------------------------------------------------------*/
 
@@ -206,6 +227,11 @@ Es un contenedor de la lista de carpetas /archivos dentro de la carpeta .carpeta
 
 
 
+/*---------------------------------------------------------INICIO INGRESO DE ARCHIVOS-----------------------------------------------------------*/
+#input-archivo{
+    display: none !important;
+}
+/*-----------------------------------------------------------FIN INGRESO ARCHIVOS---------------------------------------------------------------*/
 /*---------------------------------------------------------------INICIO BARRA INFORMATIVA SELECCIONADORA------------------------------------------*/
 .div-barra-info {
     flex-grow: 1; /*  Hace que la barra use el 100% del espacio libre a la derecha */
@@ -229,8 +255,6 @@ Es un contenedor de la lista de carpetas /archivos dentro de la carpeta .carpeta
     text-overflow: ellipsis; /* Le agrega "..." al final si el texto no entra */
 }
 /*---------------------------------------------------------------------FIN BARRA INFORMATIVA SELECCIONADORA---------------------------------------*/
-
-
 
 /*------------------------------------------------------------INICIO RESPONSIVE -------------------------------------------------------------------------*/
 /* Cuando la pantalla sea chica (celulares) */

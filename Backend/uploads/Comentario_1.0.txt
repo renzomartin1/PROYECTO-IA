@@ -1,0 +1,11 @@
+Voy a explicar porque nuestro código siempre da 0 en los pipes y la diferencia con bash.
+Cuando ejecutamos un comando normal en la Shell, por ejemplo "false", run_cmd hace un fork() (crea un hijo) y ese hijo ejecuta false, que termina con error, ósea con código 1. El proceso padre (run_cmd) se queda esperando en la linea waitpid(p, &status, 0). El waitpid captura ese 1 y lo guarda directamente en la variable global status. Por eso echo $? muestra el 1.
+
+Cuando ejecutamos "true | false", la Shell principal (va a ser abuelo). run_cmd hace un fork() para crear un hijo que maneje el pipe, y este anterior (el abuelo) se queda esperando su propio waitpid(p, &status, 0). El hijo entra a exec_cmd en el case PIPE y adentro de ese case hace dos fork() mas. Uno para el true y el otro para el false. El padre de estos se queda esperando a sus hijos en las líneas de código: waitpid(left, NULL, 0) y waitpid(right, NULL, 0). Básicamente le estamos diciendo que los espere pero que tire a la basura los códigos de retorno. Esto es asi porque le pasamos NULL, no estamos guardando nada en la variable global "status". Después, cuando los dos hijos terminan, el proceso padre ejecuta _exit(0), es decir, decide morirse a si mismo con el exit code 0, sin importar si los hijos fallaron.
+La Shell principal (el abuelo) que esta esperando a run_cmd se despierta porque el proceso pipe murió y su waitpid captura el código de salida de este, que es 0, por lo tanto la variable global status se actualiza en 0.
+
+¿Cuáles son las líneas de código que influyen?
+Las responsables serian en exec_cmd: waitpid(left, NULL, 0), waitpid(right, null, 0), porque al usar NULL el código descarta el éxito o fracaso de los comandos. Y también _exit(0) porque le avisa a la Shell principal que termino en 0.
+
+¿Y porque false o true devuelven 1 y 0 respectivamente?
+Porque son ramas distintas, "false"solo y "true | false" viajan por caminos distintos como se explicó. 

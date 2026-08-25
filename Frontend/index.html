@@ -16,26 +16,28 @@
     </header>
     
     <nav id="nav-botones-de-acciones">
-        <button type="button" onclick="actualizar()">Actualizar</button>
-        <button type="button" onclick="nuevaCarpeta()">Nueva Carpeta</button>
-        <button type="button" onclick="">Nuevo Archivo</button>
+        <button type="button" id="btn-actualizar">Actualizar</button>
+        <button type="button" id="btn-nueva-carpeta">Nueva Carpeta</button>
+        <button type="button" id="btn-nuevo-archivo">Nuevo Archivo</button>
+        <!-- Input oculto para la selección nativa de archivos -->
+        <input type="file" id="input-archivo" />
 
         <div class="div-barra-info">
-            <span id="barra-info">Ningun elemento seleccionado</span>
+            <span id="barra-info"></span>
         </div>
 
         <button onclick="">Abrir</button>
-        <button onclick="">Eliminar</button>
+        <button type="button" id="btn-eliminar">Eliminar</button>
     </nav>
 
     <main>
-        <div id="contenedor-principal"></div>
+       <div id="contenedor-principal"></div> 
     </main>
 
     <template id="plantilla-carpeta">
         <div class="contenedor-carpeta">
             <div class="carpeta"></div>
-            <div class="carpetas-archivos"></div>
+            <div class="carpetas-archivos oculto"></div>
         </div>
     </template>
 
@@ -49,7 +51,7 @@
         </div>
     </template>
 
-    <script src="scripts.js"></script>
+    <script type="module" src="js/main.js"></script>
   
     
 </body>
