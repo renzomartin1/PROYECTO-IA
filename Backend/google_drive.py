@@ -122,7 +122,7 @@ class GoogleDriveProvider(UnidadProveedora):
             print(f"Error al eliminar en Google Drive: {e}")
             return False
 
-    def subir_archivo(self, archivo_bytes: bytes, nombre_archivo: str) -> str:
+    def crear_archivo(self, archivo_bytes: bytes, nombre_archivo: str) -> str:
         file_metadata = {
             'name': nombre_archivo,
             'parents': [self.folder_id]
@@ -147,5 +147,9 @@ class GoogleDriveProvider(UnidadProveedora):
         for file in files:
             self.service.files().delete(fileId=file['id']).execute()
         return True
+
+    def eliminar_archivo(self, id_archivo: str, nombre_archivo: str):
+        # Google Drive ignora el nombre y usa el ID directamente
+        self.service.files().delete(fileId=id_archivo).execute()
 """
 #--------------------------------------------------------------FIN CLASE PROVEEDOR GOOGLE DRIVE-------------------------------------------------

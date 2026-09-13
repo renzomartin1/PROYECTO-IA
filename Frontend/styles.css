@@ -256,6 +256,59 @@ Es un contenedor de la lista de carpetas /archivos dentro de la carpeta .carpeta
 }
 /*---------------------------------------------------------------------FIN BARRA INFORMATIVA SELECCIONADORA---------------------------------------*/
 
+/* Fondo oscuro translúcido que cubre toda la pantalla */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5); /* Sombra de fondo */
+  /* Flexbox para centrado exacto vertical y horizontal */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+/* Ocultar el modal cuando no se necesita */
+.modal-overlay.oculto {
+  display: none !important;
+}
+
+/* La tarjeta blanca en el centro */
+.modal-card {
+  background: #ffffff;
+  padding: 24px;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  width: 100%;
+  max-width: 400px; /* Ancho máximo en escritorio */
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  
+}
+
+/* Acciones y botones */
+.modal-acciones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.mensaje-error {
+  color: #dc3545 !important;       /* Rojo estándar de error */
+  font-size: 0.85rem;
+  font-weight: bold;
+  text-align: center;         /* Centrado */
+  margin-top: -5px;
+}
+.mensaje-error.oculto {
+    display: none !important;
+}
+
 /*------------------------------------------------------------INICIO RESPONSIVE -------------------------------------------------------------------------*/
 /* Cuando la pantalla sea chica (celulares) */
 @media (max-width: 830px) {

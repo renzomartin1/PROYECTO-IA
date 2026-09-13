@@ -66,16 +66,63 @@ async function actualizar(){
 
 
 /**------------------------------------------------------------NUEVA CARPETA, NUEVO ARCHIVO, ELIMINAR------------------------------------------- */
-async function nuevaRama(){
-    const nombre = prompt("Introduce el nombre de la nueva carpeta:");
-   
-    const nombreLimpio = nombre?.trim();
-    if (!nombreLimpio) return;
 
-    //Construyo el Objeto 
+function limpiarErrorModal() {
+  const errorElement = document.getElementById("mensaje-error-modal");
+  if (errorElement) {
+    errorElement.textContent = "";
+    errorElement.classList.add("hidden");
+  }
+}
+function mostrarErrorModal(mensaje) {
+  const errorElement = document.getElementById("mensaje-error-modal");
+  if (errorElement) {
+    errorElement.textContent = mensaje;
+    errorElement.classList.remove("oculto");
+  }
+}
+
+function manejarModalEnter(event) {
+  if (event.key === "Enter") {
+    event.preventDefault();
+    confirmarCrearRama();
+  }
+}
+
+
+function abrirModal() {
+    const modal = document.getElementById("modal-rama");
+    if (!modal) return;
+    modal.classList.remove("oculto");
+
+    const nombreInput = document.getElementById("nombre-rama-input");
+    if (nombreInput) {
+        nombreInput.value = "";
+        nombreInput.focus();
+    }
+}
+
+function cerrarModal() {
+    const modal = document.getElementById("modal-rama");
+    if (!modal) return
+    modal.classList.add("oculto");
+    const input = document.getElementById("nombre-rama-input");
+    if (input) input.value = "";
+}
+
+async function confirmarCrearRama(){
+    const nombreNuevaRama = document.getElementById("nombre-rama-input").value.trim();
+
+    if (!nombreNuevaRama) {
+        mostrarErrorModal("Por favor, elija un nombre válido");
+        return;
+    }
+    limpiarErrorModal();
+
+  //Construyo el Objeto 
     const payload = {
-        nombre: nombre.trim(),
-        archivos: []
+        nombre: nombreNuevaRama.trim()
+        //archivos: []
     };
 
     try{
@@ -86,18 +133,42 @@ async function nuevaRama(){
         const nuevoContenedorRamaPadre = crearComponentesRama(nuevaRama);
         //Lo agregamos directamente al final sin tocar lo que ya está en pantalla
         contenedorPrincipal.appendChild(nuevoContenedorRamaPadre);
+        cerrarModal();
       
     }catch (error) {
         manejarError(error, "nuevaRama");
     }
+
+}
+
+export function nuevaRama(){
+    abrirModal();
 }
 //-----------------------------------------------------------------------------------------------------------------------------------------------
 function verificarQueArchivosSeaArray(archivos){
     return Boolean(Array.isArray(archivos));
 }
+
+function cerrarModalArchivo(){
+    const modal = document.getElementById('modal-archivo');
+    if(!modal) return;
+    modal.classList.add('oculto');
+}
+
+function modalMensajeNuevoArchivo(){
+    const modal = document.getElementById('modal-archivo');
+    if(!modal) return;
+    modal.classList.remove('oculto');
+
+    const botonCancelar = document.getElementById('btn-mensaje-archivo-cancelar');
+    botonCancelar.addEventListener('click', ()=>{
+        cerrarModalArchivo();
+    });
+}
+
 function verificaSiHayRamaSeleccionada(){
     if(!estado.ramaSeleccionada){
-        alert("Por favor, seleccioná una carpeta para agregar el archivo.");
+        modalMensajeNuevoArchivo();
     }
     return Boolean(estado.ramaSeleccionada);
 }
@@ -120,7 +191,7 @@ function actualizarVistaDeRamaSeleccionada(){
     escribirTextoARama(contenedorRamaActual,estado.ramaSeleccionada);
     return contenedorRamaActual;
 }
-async function nuevoArchivo(){ 
+export async function nuevoArchivo(){ 
     if(!verificaSiHayRamaSeleccionada()) return;
     //Obtenemos el input oculto del DOM
     const inputArchivo = cargarElementoPorID('input-archivo');
@@ -166,9 +237,33 @@ async function nuevoArchivo(){
 //-----------------------------------------------------------------------------------------------------------------------------------------------
 function verificarSiHayRamaOArchivoSeleccionado(){
     if (!estado.ramaSeleccionada && !estado.archivoSeleccionado) {
-        alert("Por favor, seleccioná una carpeta o un archivo para eliminar.");
+        return;
     } 
     return Boolean(estado.ramaSeleccionada || estado.archivoSeleccionado);
+}
+
+function mostrarConfirmacion(mensaje, titulo = "Confirmación") {
+  return new Promise((resolve) => {
+    const modal = document.getElementById("modal-confirmar");
+    const txtTitulo = document.getElementById("confirmar-titulo");
+    const txtMensaje = document.getElementById("confirmar-mensaje");
+    const btnAceptar = document.getElementById("btn-confirmar-aceptar");
+    const btnCancelar = document.getElementById("btn-confirmar-cancelar");
+
+    txtTitulo.textContent = titulo;
+    txtMensaje.textContent = mensaje;
+    modal.classList.remove("oculto");
+
+    // Función auxiliar para cerrar y resolver
+    const cerrar = (valor) => {
+      modal.classList.add("oculto");
+      resolve(valor);
+    };
+
+    // { once: true } destruye el evento en cuanto el usuario hace clic
+    btnAceptar.addEventListener("click", () => cerrar(true), { once: true });
+    btnCancelar.addEventListener("click", () => cerrar(false), { once: true });
+  });
 }
 
 async function eliminar(){
@@ -178,7 +273,7 @@ async function eliminar(){
         //Eliminar archivo
         if(estado.archivoSeleccionado){
             // Confirmación de seguridad previa
-            const confirmar = confirm(`¿Estás seguro de que querés eliminar el archivo "${estado.archivoSeleccionado.nombre}"?`);
+            const confirmar = await mostrarConfirmacion(`¿Estás seguro de que querés eliminar el archivo "${estado.archivoSeleccionado.nombre}"?`,"Eliminar archivo");
             if (!confirmar) return;
       
             const nombreRama = encodeURIComponent(estado.ramaSeleccionada.nombre);
@@ -193,6 +288,8 @@ async function eliminar(){
           
         //Eliminar carpeta / rama completa
         }else if(estado.ramaSeleccionada){
+            const confirmar = await mostrarConfirmacion(`¿Estás seguro de que querés eliminar la carpeta "${estado.ramaSeleccionada.nombre}"?`,"Eliminar carpeta");
+            if (!confirmar) return;
             const nombreRama = encodeURIComponent(estado.ramaSeleccionada.nombre);
             await apiEliminarRama(nombreRama);
             removerRamaSeleccionadaDelDOM(estado.elementoRamaSeleccionada);
@@ -201,8 +298,27 @@ async function eliminar(){
         }
         actualizarBarraInfo();
         
+        
+        const ramas = await apiObtenerTodasLasRamas();
+        const contenedorPrincipal = cargarContenedorPrincipal();
+        if(mensajeComercialDeInicio(contenedorPrincipal,ramas)){
+            limpiarBuscador();
+            return;
+        }
+        
+
+
     }catch(error){
         manejarError(error, "Eliminar");
+    }
+}
+
+/**---------------------------------------------------------------------------------------------------------------------------------------------*/
+function abrirArchivo(){
+
+    if (estado.archivoSeleccionado) {
+        const archivo = estado.archivoSeleccionado;
+        window.open(archivo.url_descarga, '_blank', 'noopener,noreferrer');
     }
 }
 /**-------------------------------------------------------------FIN CARPETA,NUEVO ARCHIVO,ELIMINAR---------------------------------------------- */
@@ -300,7 +416,7 @@ async function apiEliminarArchivo(nombreRama,nombreArchivo){
 }
 
 async function apiEliminarRama(nombreRama){
-    const respuesta = await fetch(`${API_BASE_URL}/ramas/eliminar/rama/por/nombre/${nombreRama}`,{
+    const respuesta = await fetch(`${API_BASE_URL}/ramas/eliminar/por/nombre/${nombreRama}`,{
         method: 'DELETE'
     });
 
@@ -469,7 +585,13 @@ document.addEventListener("DOMContentLoaded", () =>{
     document.getElementById('btn-actualizar')?.addEventListener('click', actualizar);
     document.getElementById('btn-nueva-carpeta')?.addEventListener('click', nuevaRama);
     document.getElementById('btn-nuevo-archivo')?.addEventListener('click', nuevoArchivo);
+    document.getElementById('btn-abrir')?.addEventListener('click', abrirArchivo);
     //document.getElementById('btn-abrir')?.addEventListener('click', abrir);
     document.getElementById('btn-eliminar')?.addEventListener('click', eliminar);
+    document.getElementById("btn-cancelar")?.addEventListener('click', cerrarModal);
+    document.getElementById("btn-guardar")?.addEventListener('click', confirmarCrearRama);
+    
+    document.getElementById("nombre-rama-input")?.addEventListener("keydown", manejarModalEnter);
+   
 });
 

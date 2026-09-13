@@ -3,20 +3,59 @@ import { cargarComponentesPlantillaRama, escribirTextoARama, ocultarArchivos, re
 
 import { agregarEventosARama } from './eventos.js';
 
+import {nuevaRama, nuevoArchivo} from './main.js';
+
 /**-------------------------------------------------------------------------------------------------------------------------------------------- */
+
+function cerrarModal() {
+    const modal = document.getElementById("modal-archivo");
+    if (!modal) return
+    modal.classList.add("oculto");
+}
+
 function ejecutarCreacionElemento(rama){
-    console.log(`Click en el boton crear carpeta/archivo en la carpeta ${rama.nombre}`);
+    const modal = document.getElementById('modal-boton-crear');
+    if (!modal) return Promise.resolve(null);
+
+    modal.classList.remove('oculto');
+
+    // 1. Agregamos "resolve" como parámetro
+    return new Promise((resolve) => {
+        const botonCancelar = document.getElementById("btn-crear-cancelar");
+        const botonCarpeta = document.getElementById("btn-carpeta");
+        const botonArchivo = document.getElementById("btn-archivo");
+
+        // Función interna para ocultar y resolver la promesa
+        const cerrarYResolver = (tipo) => {
+            modal.classList.add('oculto');
+            resolve(tipo); // Retorna 'carpeta' o 'archivo'
+        };
+
+        // Escuchamos el clic una sola vez
+        botonCancelar.addEventListener("click", () => cerrarYResolver('cancelar'), { once: true });
+        botonCarpeta.addEventListener("click", () => cerrarYResolver('carpeta'), { once: true });
+        botonArchivo.addEventListener("click", () => cerrarYResolver('archivo'), { once: true });
+    });
 }
 function crearBotonCrear(rama){
     const clon = cargarClonPlantillaPorId('plantilla-boton-crear');
     const divBotonCrear = clon.querySelector('.div-boton-crear');
 
-    divBotonCrear.addEventListener('click', (e) =>{
+    divBotonCrear.addEventListener('click', async (e) =>{
         //Evita que se cierre la carpeta al hacer clic en el botón
         e.stopPropagation();
-        //Esta va a ser la funcion que se va a llamar cuando se apriete el boton "[+]".
-        ejecutarCreacionElemento(rama);
+        const eleccion = await ejecutarCreacionElemento();
+
+        if (eleccion === 'carpeta') {
+            nuevaRama();
+        } else if (eleccion === 'archivo') {
+            nuevoArchivo();
+        }
+        else{
+            cerrarModal();
+        }
     });
+    
     return divBotonCrear;
 }
 export function crearArchivos(contenedorArchivos, rama){

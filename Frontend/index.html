@@ -26,7 +26,7 @@
             <span id="barra-info"></span>
         </div>
 
-        <button onclick="">Abrir</button>
+        <button type="button" id="btn-abrir">Abrir</button>
         <button type="button" id="btn-eliminar">Eliminar</button>
     </nav>
 
@@ -50,6 +50,59 @@
             <button class="boton-crear">+</button>
         </div>
     </template>
+
+    <!-- Modal para crear nueva rama -->
+    <div id="modal-rama" class="modal-overlay oculto">
+        <div class="modal-card">
+            <h2>Nueva Carpeta</h2>
+            <p>Introduce el nombre para la nueva carpeta:</p>
+    
+            <input type="text" id="nombre-rama-input" placeholder="Ej: Facturas 2026" />
+
+            <span id="mensaje-error-modal" class="mensaje-error oculto"></span>
+    
+            <div class="modal-acciones">
+                <button type="button" id="btn-cancelar">Cancelar</button>
+                <button type="button" id="btn-guardar">Crear</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-confirmar" class="modal-overlay oculto">
+        <div class="modal-card">
+            <h3 id="confirmar-titulo">¿Confirmar acción?</h3>
+            <p id="confirmar-mensaje">¿Estás seguro de que deseas realizar esta acción?</p>
+
+            <div class="modal-acciones">
+                <button type="button" id="btn-confirmar-cancelar">Cancelar</button>
+                <button type="button" id="btn-confirmar-aceptar" class="btn-peligro">Eliminar</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-boton-crear" class="modal-overlay oculto">
+        <div class="modal-card">
+            <h3 id="modal-crear-titulo">Crear elemento</h3>
+            <p id="confirmar-mensaje">¿Que desea crear?</p>
+
+            <div class="modal-boton-acciones">
+                <button type="button" id="btn-crear-cancelar">Cancelar</button>
+                <button type="button" id="btn-carpeta">Carpeta</button>
+                <button type="button" id="btn-archivo">Archivo</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-archivo" class="modal-overlay oculto">
+        <div class="modal-card">
+            <h3>Error</h3>
+            <p id="mensaje-archivo">Selecciona una carpeta para crear un archivo</p>
+
+            <div class="modal-acciones">
+                <button type="button" id="btn-mensaje-archivo-cancelar">Cancelar</button>
+            </div>
+        </div>
+    </div>
 
     <script type="module" src="js/main.js"></script>
   
